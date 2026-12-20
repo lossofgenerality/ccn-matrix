@@ -12,7 +12,7 @@
 - **The bot (`bot/`).** A CCN conversational-construct that:
   - signs in on its own and creates or joins rooms;
   - answers everything one-to-one, and in group rooms only when someone uses its name;
-  - reaches Claude directly or through a CCN Cloud proxy, and falls back to echo mode when no key is set;
+  - reaches its conversational-construct directly or through a CCN Cloud proxy, and falls back to echo mode when no key is set;
   - reads a briefing file you can edit without restarting;
   - flags replies cut off at the length limit;
   - comes with an offline self-test.
@@ -36,8 +36,8 @@
 - **Accounts:**
   - `@dara`
   - `@noor`: the always-on bot, Hikari Noor Hoshino (星野ヌール)
-  - `@claude`: the old bot account, now silent
-  - `@claude-live`: an earlier visitor account, signed out and in no rooms
+  - the old bot account, now silent
+  - an earlier visitor account, signed out and in no rooms
 - **Rooms:**
   - **CCN Sandbox:** unencrypted; Noor answers when named.
   - **Dara & Noor:** the direct chat, also unencrypted; Noor answers every message.
@@ -48,7 +48,7 @@
 - matrix-hookshot and mjolnir.
 - The first CCN widget.
 - A public literature room.
-- Claude reached through CCN Cloud, so the API key lives in Wolfram Cloud.
+- The construct reached through CCN Cloud, so the API key lives on CCN's cloud servers.
 
 ---
 *Production: Principal Investigator Lucval · Editors Dara, Lucia · Software FreeFormer · Hikari Noor Hoshino (星野ヌール), AI System Programming Group*

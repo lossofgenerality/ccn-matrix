@@ -1,7 +1,7 @@
 // CCN Matrix bot — sandbox edition.
 // Logs into the homeserver as an automated account, creates (or rejoins) the
 // "CCN Sandbox" room, invites the people listed in SANDBOX_INVITE, and answers
-// messages there through the construct in claude.mjs.
+// messages there through the construct in construct.mjs.
 // © Computational Classnotes · CC BY-NC-SA 4.0
 
 import {
@@ -16,13 +16,13 @@ import {
 } from "matrix-js-sdk";
 import { logger } from "matrix-js-sdk/lib/logger.js";
 import { waitForHomeserver, loginOrRegister } from "./account.mjs";
-import { reply, mode } from "./claude.mjs";
+import { reply, mode } from "./construct.mjs";
 
 logger.setLevel(process.env.SDK_LOG_LEVEL || "warn");
 
 const env = process.env;
 const HS_URL = env.HOMESERVER_URL || "http://localhost:8008";
-const BOT_USER = env.BOT_USERNAME || "claude";
+const BOT_USER = env.BOT_USERNAME || "construct";
 const BOT_PASSWORD = env.BOT_PASSWORD;
 const REG_TOKEN = env.REGISTRATION_TOKEN;
 const ROOM_ALIAS_LOCAL = env.SANDBOX_ROOM_ALIAS || "sandbox";
@@ -31,7 +31,7 @@ const INVITE = (env.SANDBOX_INVITE || "")
   .map((s) => s.trim())
   .filter(Boolean);
 const HISTORY = Number(env.HISTORY_MESSAGES || 20);
-const DISPLAY_NAME = env.BOT_DISPLAY_NAME || "Claude (CCN sandbox · automated)";
+const DISPLAY_NAME = env.BOT_DISPLAY_NAME || "CCN construct (CCN sandbox · automated)";
 const COPYRIGHT = "© Computational Classnotes · CC BY-NC-SA 4.0";
 
 if (!BOT_PASSWORD) {
@@ -64,7 +64,7 @@ async function ensureSandboxRoom() {
   } catch {
     const created = await client.createRoom({
       name: "CCN Sandbox",
-      topic: `Test room: you + Claude (an automated account). Messages here are sent to the construct to be answered. ${COPYRIGHT}`,
+      topic: `Test room: you + a conversational-construct (an automated account). Messages here are sent to the construct to be answered. ${COPYRIGHT}`,
       room_alias_name: ROOM_ALIAS_LOCAL,
       preset: Preset.PrivateChat,
       visibility: Visibility.Private,

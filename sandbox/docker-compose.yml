@@ -1,8 +1,8 @@
-# CCN Matrix sandbox: a private, local-only Matrix server where you and Claude
-# can chat. Nothing federates; everything runs on this computer.
+# CCN Matrix sandbox: a private, local-only Matrix server where you and a
+# conversational-construct can chat. Nothing federates; everything runs on this computer.
 #   homeserver  Tuwunel (lightweight Rust Matrix server)  http://localhost:8008
 #   element     Element Web (chat app in your browser)    http://localhost:8080
-#   bot         CCN bot using matrix-org/matrix-js-sdk     (Claude's account)
+#   bot         CCN bot using matrix-org/matrix-js-sdk     (the construct's account)
 # © Computational Classnotes · CC BY-NC-SA 4.0
 
 name: ccn-matrix-sandbox
@@ -45,14 +45,14 @@ services:
     environment:
       HOMESERVER_URL: http://homeserver:6167
       REGISTRATION_TOKEN: ${REGISTRATION_TOKEN}
-      BOT_USERNAME: ${BOT_USERNAME:-claude}
+      BOT_USERNAME: ${BOT_USERNAME:-construct}
       BOT_PASSWORD: ${BOT_PASSWORD:?set BOT_PASSWORD in .env}
       SANDBOX_INVITE: ${SANDBOX_INVITE:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       CONSTRUCT_PROXY_URL: ${CONSTRUCT_PROXY_URL:-}
       CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-sonnet-5-5}
       CLAUDE_MAX_TOKENS: ${CLAUDE_MAX_TOKENS:-4096}
-      BOT_DISPLAY_NAME: ${BOT_DISPLAY_NAME:-Claude (CCN sandbox · automated)}
+      BOT_DISPLAY_NAME: ${BOT_DISPLAY_NAME:-CCN construct (CCN sandbox · automated)}
       SYSTEM_PROMPT_FILE: /app/prompts/briefing.md   # optional; edits apply on the next reply
     volumes:
       - ./prompts:/app/prompts:ro

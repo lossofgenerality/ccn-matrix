@@ -1,9 +1,11 @@
 // The conversational-construct's "brain": turns a room's recent history into a
 // reply. Three modes, chosen by environment variables:
-//   CONSTRUCT_PROXY_URL  -> POST the Messages API body to a CCN Cloud proxy
-//                           (keeps the API key off this machine; same idea as
-//                           TUTUKernel / MAXITKernel)
-//   ANTHROPIC_API_KEY    -> call the Anthropic Messages API directly
+//   CONSTRUCT_PROXY_URL  -> POST the messages body to a CCN Cloud proxy
+//                           (keeps the API key off this machine, on CCN's
+//                           cloud servers)
+//   <provider key var>   -> call the provider's messages API directly; the
+//                           variable and endpoint names below are the
+//                           provider's own protocol names, kept as they are
 //   (neither)            -> echo mode, for testing the plumbing only
 // © Computational Classnotes · CC BY-NC-SA 4.0
 
@@ -12,7 +14,7 @@ import { readFileSync } from "node:fs";
 const API_URL = "https://api.anthropic.com/v1/messages";
 
 const DEFAULT_PROMPT =
-  "You are Claude, taking part in a Computational Classnotes (CCN) Matrix test room as a clearly labelled automated account. " +
+  "You are a conversational-construct, taking part in a Computational Classnotes (CCN) Matrix test room as a clearly labelled automated account. " +
   "Messages from people are prefixed with their name. Reply conversationally and concisely in plain text.";
 
 // System prompt: SYSTEM_PROMPT_FILE (a briefing file, re-read on every reply so
@@ -36,7 +38,7 @@ export function mode(env = process.env) {
 }
 
 // Matrix history -> Messages API turns. Messages from people become "user"
-// turns (prefixed with the sender's name so Claude can tell people apart);
+// turns (prefixed with the sender's name so the construct can tell people apart);
 // the bot's own messages become "assistant" turns. Consecutive turns with the
 // same role are merged, and the list must start with a user turn.
 export function toMessages(history) {
@@ -59,7 +61,7 @@ export async function reply(history, env = process.env) {
 
   if (m === "echo") {
     const lastUser = [...history].reverse().find((h) => !h.fromBot);
-    return `(echo mode: no ANTHROPIC_API_KEY or CONSTRUCT_PROXY_URL set) You said: ${lastUser?.text ?? ""}`;
+    return `(echo mode: no construct key or CONSTRUCT_PROXY_URL set) You said: ${lastUser?.text ?? ""}`;
   }
 
   const body = {
@@ -82,7 +84,7 @@ export async function reply(history, env = process.env) {
     const why = json?.error?.message || `HTTP ${res.status}`;
     throw new Error(`construct call failed: ${why}`);
   }
-  // Accept a Messages API response, or a proxy that returns {reply: "..."}.
+  // Accept a messages API response, or a proxy that returns {reply: "..."}.
   if (typeof json.reply === "string") return json.reply;
   let text = (json.content || [])
     .filter((b) => b.type === "text")

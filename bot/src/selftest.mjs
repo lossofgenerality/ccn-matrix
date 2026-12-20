@@ -5,7 +5,7 @@
 import http from "node:http";
 import assert from "node:assert/strict";
 import { loginOrRegister, waitForHomeserver } from "./account.mjs";
-import { toMessages, reply, mode, systemPrompt } from "./claude.mjs";
+import { toMessages, reply, mode, systemPrompt } from "./construct.mjs";
 import { writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -42,18 +42,18 @@ await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
 await waitForHomeserver(base, { tries: 2, delayMs: 10 });
-const s = await loginOrRegister(base, "claude", "pw", "tok");
-assert.equal(s.user_id, "@claude:localhost");
+const s = await loginOrRegister(base, "construct", "pw", "tok");
+assert.equal(s.user_id, "@construct:localhost");
 assert.deepEqual(
   seen.filter((x) => x.url.endsWith("/register")).map((x) => x.body.auth?.type ?? "none"),
   ["none", "m.login.registration_token", "m.login.dummy"],
 );
 
 const history = [
-  { fromBot: true, sender: "Claude", text: "hello?" }, // leading bot turn is dropped
-  { fromBot: false, sender: "Lucval", text: "Hi Claude" },
+  { fromBot: true, sender: "Construct", text: "hello?" }, // leading bot turn is dropped
+  { fromBot: false, sender: "Lucval", text: "Hi Construct" },
   { fromBot: false, sender: "Dara", text: "and hi from me" },
-  { fromBot: true, sender: "Claude", text: "Hi both!" },
+  { fromBot: true, sender: "Construct", text: "Hi both!" },
   { fromBot: false, sender: "Lucval", text: "Test passed?" },
 ];
 const msgs = toMessages(history);
@@ -61,7 +61,7 @@ assert.deepEqual(
   msgs.map((m) => m.role),
   ["user", "assistant", "user"],
 );
-assert.equal(msgs[0].content, "Lucval: Hi Claude\nDara: and hi from me");
+assert.equal(msgs[0].content, "Lucval: Hi Construct\nDara: and hi from me");
 
 assert.equal(mode({}), "echo");
 assert.match(await reply(history, {}), /echo mode.*Test passed\?/);
